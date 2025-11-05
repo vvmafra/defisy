@@ -49,8 +49,19 @@ export const connectWallet = async () => {
 };
 
 export const disconnectWallet = async () => {
-  await kit.disconnect();
-  storage.removeItem("walletId");
+  const walletId = storage.getItem("walletId");
+  
+  // Se for passkey, apenas limpa o storage (não precisa chamar kit.disconnect)
+  if (walletId === "passkey") {
+    storage.removeItem("walletId");
+    storage.removeItem("walletAddress");
+    storage.removeItem("passkeyContractId");
+    storage.removeItem("passkeyAddress");
+    storage.removeItem("passkeyName");
+  } else {
+    await kit.disconnect();
+    storage.removeItem("walletId");
+  }
 };
 
 function getHorizonHost(mode: string) {

@@ -1,0 +1,215 @@
+# Regras do Projeto DeFisy para Cursor AI
+
+## 📚 Contexto do Projeto
+
+Leia sempre o arquivo `CONTEXT.md` para entender o projeto completo.
+
+**Resumo**: DeFisy é uma carteira DeFi educacional para Stellar Network, desenvolvida para o Scaffold Stellar Hackathon 2025.
+
+## 🎯 Objetivos Principais
+
+1. Democratizar acesso ao DeFi da Stellar
+2. Interface educacional e segura
+3. Integração com protocolos DeFi (Blend, Soroswap)
+4. Pix In/Out (futuro)
+5. Onboarding via email
+
+## 🛠️ Stack Tecnológica
+
+### Smart Contracts
+- **Linguagem**: Rust
+- **Framework**: Soroban SDK
+- **Build**: Cargo → WASM
+- **Localização**: `/contracts/`
+
+### Frontend
+- **Framework**: React 19 + TypeScript
+- **Build Tool**: Vite
+- **Router**: React Router DOM v7
+- **Estado**: TanStack Query
+- **UI**: Stellar Design System
+- **Localização**: `/src/`
+
+### Stellar
+- **Network**: Local (Docker) / Testnet / Mainnet
+- **SDK**: @stellar/stellar-sdk
+- **Wallets**: Stellar Wallet Kit (Freighter, etc)
+
+### DevOps
+- **Container**: Docker (network local)
+- **CLI**: Stellar CLI + Scaffold Stellar CLI
+- **Processo**: Concurrently (watch + vite)
+
+## 📁 Estrutura de Arquivos
+
+```
+/contracts/          → Smart contracts Rust
+/packages/           → Clients TypeScript auto-gerados (NÃO EDITAR)
+/src/
+  /components/       → Componentes React
+  /contracts/        → Bindings TypeScript auto-gerados (NÃO EDITAR)
+  /hooks/            → Custom hooks
+  /pages/            → Páginas
+  /providers/        → Context providers
+  /util/             → Utilitários
+/target/             → Build artifacts (NÃO COMMITAR)
+/.config/            → Configurações Stellar CLI
+environments.toml    → Configuração de ambientes (IMPORTANTE!)
+.env                 → Variáveis de ambiente
+```
+
+## 🔧 Como Funciona o Scaffold Stellar
+
+### Fluxo Automático
+
+1. `npm start` roda `stellar scaffold watch --build-clients`
+2. Lê `.env` → `STELLAR_SCAFFOLD_ENV=development`
+3. Lê `environments.toml` para configuração do ambiente
+4. **Automaticamente**:
+   - Inicia Docker com Stellar local
+   - Cria contas/keys
+   - Compila contratos Rust → WASM
+   - Deploya contratos
+   - Gera clients TypeScript em `/packages/` e `/src/contracts/`
+5. Hot reload no frontend via Vite
+
+### Arquivos Gerados Automaticamente (NÃO EDITAR)
+
+- `/src/contracts/*.ts` (exceto `util.ts`)
+- `/packages/*/` (todo o diretório)
+- `/target/` (build artifacts)
+
+## ⚠️ Regras Importantes
+
+### DO ✅
+
+- Sempre leia `CONTEXT.md` quando precisar de contexto geral
+- Edite contratos em `/contracts/[nome]/src/lib.rs`
+- Crie componentes em `/src/components/`
+- Use o Stellar Design System para UI
+- Siga padrões TypeScript/React modernos
+- Documente código complexo
+- Escreva testes para contratos (`test.rs`)
+
+### DON'T ❌
+
+- **NUNCA** edite arquivos em `/packages/`
+- **NUNCA** edite bindings em `/src/contracts/` (exceto `util.ts`)
+- Não commite `/target/` ou `/.config/`
+- Não invente APIs dos contratos - use os bindings gerados
+- Não ignore o hot reload - ele atualiza tudo automaticamente
+
+## 🐛 Troubleshooting Comum
+
+### "Failed to resolve import ../contracts/..."
+
+**Causa**: Contratos ainda compilando
+**Solução**: AGUARDAR! Bindings são gerados automaticamente após build
+
+### Docker não está rodando
+
+**Solução**: Abrir Docker Desktop
+
+### Network local bugado
+
+```bash
+stellar container stop
+stellar container rm
+npm start
+```
+
+## 📝 Padrões de Código
+
+### TypeScript
+- Use tipos estritos
+- Prefer `const` sobre `let`
+- Use async/await, não callbacks
+- Componentes: PascalCase
+- Arquivos: kebab-case ou PascalCase (componentes)
+
+### React
+- Functional components com hooks
+- Props: interfaces tipadas
+- Estado local: useState
+- Estado global: Context + TanStack Query
+- Styled com Stellar Design System
+
+### Rust
+- Siga Rust conventions (snake_case)
+- Documente funções públicas
+- Use `Result<T, Error>` para erros
+- Testes em `test.rs` ou inline com `#[cfg(test)]`
+
+## 🔗 Client de Contrato
+
+### Como Usar Bindings Gerados
+
+```typescript
+import contract from "../contracts/contract_name";
+
+// Chamar método
+const { result } = await contract.method_name({
+  param: value,
+});
+
+// Verificar erro
+if (result.isErr()) {
+  console.error(result.unwrapErr());
+} else {
+  const data = result.unwrap();
+}
+```
+
+## 📚 Referências Rápidas
+
+- [Scaffold Stellar Docs](https://scaffoldstellar.org/docs/tutorial)
+- [Soroban Docs](https://soroban.stellar.org/)
+- [Stellar SDK](https://stellar.github.io/js-stellar-sdk/)
+- [TanStack Query](https://tanstack.com/query/latest)
+- [React Router v7](https://reactrouter.com/)
+
+## 🎯 Requisitos do Hackathon
+
+Demonstrar:
+1. ✅ Smart Contract Deployado
+2. ✅ Frontend Funcional
+3. ✅ Stellar Wallet Kit Integration
+
+## 💡 Princípios de Design
+
+- **Simplicidade**: Interface limpa
+- **Educação**: Explique conceitos DeFi
+- **Segurança**: Usuário sempre informado
+- **Acessibilidade**: Para todos os níveis
+
+## 🌍 Idioma
+
+- Código: Inglês (nomes de variáveis, funções, etc)
+- Comentários: Português ou Inglês
+- UI: Português (público brasileiro)
+- Documentação: Português
+
+## 🚀 Comandos Essenciais
+
+```bash
+npm start                    # Dev server + watch
+npm run build                # Build produção
+npm run lint                 # Lint
+npm run format               # Format
+stellar container status     # Status Docker
+stellar keys list            # Listar keys
+```
+
+## 📝 Quando Trabalhar no Projeto
+
+1. **Sempre leia** `CONTEXT.md` primeiro
+2. Entenda o fluxo do Scaffold Stellar
+3. Deixe os bindings serem gerados automaticamente
+4. Foque em criar valor (contratos + UI)
+5. Aproveite o hot reload!
+
+---
+
+**Última Atualização**: Novembro 2025
+**Versão**: Hackathon MVP
+

@@ -1,88 +1,330 @@
-import React from "react";
-import { Code, Layout, Text } from "@stellar/design-system";
-import { GuessTheNumber } from "../components/GuessTheNumber";
+import React, { useEffect } from "react";
+import { Button, Icon, Text } from "@stellar/design-system";
+import { useNavigate } from "react-router-dom";
+import { LogoWithText } from "../components/Logo";
+import { WalletButton } from "../components/WalletButton";
+import { useWallet } from "../hooks/useWallet";
 
-const Home: React.FC = () => (
-  <Layout.Content>
-    <Layout.Inset>
-      <Text as="h1" size="xl">
-        Welcome to your app!
-      </Text>
-      <Text as="p" size="md">
-        This is a basic template to get your dapp started with the Stellar
-        Design System and Stellar contracts. You can customize it further by
-        adding your own contracts, components, and styles.
-      </Text>
+const Home: React.FC = () => {
+  const { address } = useWallet();
+  const navigate = useNavigate();
 
-      <Text as="h2" size="lg">
-        Develop your contracts
-      </Text>
-      <Text as="p" size="md">
-        Take a look in the <Code size="md">contracts/</Code> directory. Compare
-        that to what you see in the <Code size="md">npm run dev</Code> output
-        (which itself is running <Code size="md">stellar scaffold watch</Code>).
-        Also compare it to what you see when you click{" "}
-        <Code size="md">&lt;/&gt; Debugger</Code> up in the top right. See?
-      </Text>
-      <Text as="p" size="md">
-        As you update your contracts,{" "}
-        <Code size="md">stellar scaffold watch</Code> command will automatically
-        recompile them and update the dapp with the latest changes.
-      </Text>
+  // Redirect to dashboard when wallet is connected
+  useEffect(() => {
+    if (address) {
+      navigate("/dashboard");
+    }
+  }, [address, navigate]);
 
-      <Text as="h2" size="lg">
-        Interact with contracts from the frontend
+  return (
+    <div
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        background: "linear-gradient(180deg, #0F0F1E 0%, #1A1A2E 100%)",
+      }}
+    >
+      {/* Header */}
+      <header
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          padding: "24px 48px",
+          borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
+        }}
+      >
+        <LogoWithText size="md" />
+        <WalletButton />
+      </header>
+
+      {/* Hero Section */}
+      <main
+        style={{
+          flex: 1,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: "48px 24px",
+          maxWidth: "1200px",
+          margin: "0 auto",
+          width: "100%",
+        }}
+      >
+        {/* Main Title */}
+        <div style={{ textAlign: "center", marginBottom: "48px" }}>
+          <h1
+            style={{
+              fontSize: "56px",
+              fontWeight: 700,
+              marginBottom: "24px",
+              background: "linear-gradient(135deg, #5B4CF5 0%, #FFB800 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+              lineHeight: 1.2,
+            }}
+          >
+            Your Gateway to Stellar DeFi
+          </h1>
+          <p
+            style={{
+              fontSize: "20px",
+              color: "rgba(255, 255, 255, 0.8)",
+              maxWidth: "700px",
+              margin: "0 auto",
+              lineHeight: 1.6,
+            }}
+          >
+            Learn, explore, and interact with decentralized finance on Stellar
+            Network — simple, secure, and educational.
+          </p>
+        </div>
+
+        {/* CTA Button */}
+        <div style={{ marginBottom: "80px" }}>
+          <Button
+            variant="primary"
+            size="lg"
+            onClick={() => {
+              const walletSection = document.querySelector("header");
+              walletSection?.scrollIntoView({ behavior: "smooth" });
+            }}
+            style={{
+              fontSize: "18px",
+              padding: "16px 48px",
+              borderRadius: "12px",
+              background: "linear-gradient(135deg, #5B4CF5 0%, #7B5CF5 100%)",
+              border: "none",
+              cursor: "pointer",
+            }}
+          >
+            Get Started
+            <Icon.ArrowRight size="md" />
+          </Button>
+        </div>
+
+        {/* Features Grid */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+            gap: "32px",
+            width: "100%",
+            maxWidth: "1000px",
+          }}
+        >
+          {/* Feature 1 */}
+          <FeatureCard
+            icon={<Icon.GraduationHat01 size="lg" />}
+            title="Learn DeFi"
+            description="Educational interface that explains concepts as you interact. Perfect for beginners."
+          />
+
+          {/* Feature 2 */}
+          <FeatureCard
+            icon={<Icon.Shield01 size="lg" />}
+            title="Secure & Safe"
+            description="Non-custodial wallet with built-in security features. You're always in control."
+          />
+
+          {/* Feature 3 */}
+          <FeatureCard
+            icon={<Icon.Link03 size="lg" />}
+            title="DeFi Protocols"
+            description="Connect to Soroswap, Blend, and other popular Stellar DeFi protocols."
+          />
+        </div>
+
+        {/* How it Works Section */}
+        <div
+          style={{
+            marginTop: "80px",
+            width: "100%",
+            maxWidth: "900px",
+            textAlign: "center",
+          }}
+        >
+          <Text
+            as="h2"
+            size="lg"
+            style={{
+              fontSize: "36px",
+              fontWeight: 700,
+              marginBottom: "48px",
+              color: "#FFFFFF",
+            }}
+          >
+            How It Works
+          </Text>
+
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "32px",
+              textAlign: "left",
+            }}
+          >
+            <Step
+              number="1"
+              title="Connect Your Wallet"
+              description="Use Freighter, Albedo, or any Stellar-compatible wallet. Don't have one? We'll help you create it."
+            />
+            <Step
+              number="2"
+              title="Explore DeFi"
+              description="Access lending, borrowing, swaps, and more. Each feature includes educational tooltips."
+            />
+            <Step
+              number="3"
+              title="Learn & Earn"
+              description="Complete tutorials, understand risks, and make informed decisions in the DeFi space."
+            />
+          </div>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer
+        style={{
+          padding: "32px 48px",
+          borderTop: "1px solid rgba(255, 255, 255, 0.1)",
+          textAlign: "center",
+        }}
+      >
+        <Text
+          as="p"
+          size="sm"
+          style={{ color: "rgba(255, 255, 255, 0.5)" }}
+        >
+          Built with ❤️ for Scaffold Stellar Hackathon 2025 • Powered by{" "}
+          <a
+            href="https://stellar.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: "#5B4CF5", textDecoration: "none" }}
+          >
+            Stellar Network
+          </a>
+        </Text>
+      </footer>
+    </div>
+  );
+};
+
+// Feature Card Component
+interface FeatureCardProps {
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+}
+
+const FeatureCard: React.FC<FeatureCardProps> = ({
+  icon,
+  title,
+  description,
+}) => {
+  return (
+    <div
+      style={{
+        background: "rgba(91, 76, 245, 0.05)",
+        border: "1px solid rgba(91, 76, 245, 0.2)",
+        borderRadius: "16px",
+        padding: "32px",
+        transition: "transform 0.2s, border-color 0.2s",
+        cursor: "default",
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.transform = "translateY(-4px)";
+        e.currentTarget.style.borderColor = "rgba(91, 76, 245, 0.4)";
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.transform = "translateY(0)";
+        e.currentTarget.style.borderColor = "rgba(91, 76, 245, 0.2)";
+      }}
+    >
+      <div style={{ color: "#FFB800", marginBottom: "16px" }}>{icon}</div>
+      <Text
+        as="h3"
+        size="md"
+        style={{
+          fontSize: "20px",
+          fontWeight: 600,
+          marginBottom: "12px",
+          color: "#FFFFFF",
+        }}
+      >
+        {title}
       </Text>
-      <Text as="p" size="md">
-        Scaffold stellar automatically builds, deploys, and generates frontend
-        packages (sometimes called "TypeScript bindings") for each of your
-        contracts. You can adjust how it does this in the{" "}
-        <Code size="md">environments.toml</Code> file. Import these frontend
-        packages like this:
+      <Text
+        as="p"
+        size="sm"
+        style={{
+          color: "rgba(255, 255, 255, 0.7)",
+          lineHeight: "1.6",
+        }}
+      >
+        {description}
       </Text>
-      <pre>
-        <Code size="md">import game from "./contracts/guess_the_number";</Code>
-      </pre>
-      <Text as="p" size="md">
-        If your contract emits events, check out the{" "}
-        <Code size="md">useSubscription</Code> hook in the{" "}
-        <Code size="md">hooks/</Code> folder to listen to them.
-      </Text>
-      <Text as="p" size="md">
-        As an example, here's the <Code size="md">GuessTheNumber</Code>{" "}
-        component. Make changes to the contract and the component and see how
-        things change!
-      </Text>
-      <Text as="h2" size="lg">
-        &lt;GuessTheNumber /&gt;
-      </Text>
-      <GuessTheNumber />
-      <Text as="h2" size="lg">
-        Interact with wallets
-      </Text>
-      <Text as="p" size="md">
-        This project is already integrated with Stellar Wallet Kit, and the{" "}
-        <Code size="md">useWallet</Code> hook is available for you to use in
-        your components. You can use it to connect to get connected account
-        information.
-      </Text>
-      <Text as="h2" size="lg">
-        Deploy your app
-      </Text>
-      <Text as="p" size="md">
-        To deploy your contracts, use the{" "}
-        <Code size="md">stellar registry publish</Code> and
-        <Code size="md">stellar registry deploy</Code> commands ( use{" "}
-        <Code size="md">stellar registry --help</Code> for more info ) to deploy
-        to the appropriate Stellar network.
-      </Text>
-      <Text as="p" size="md">
-        Build your frontend application code with{" "}
-        <Code size="md">npm run build</Code> and deploy the output in the
-        <Code size="md">dist/</Code> directory.
-      </Text>
-    </Layout.Inset>
-  </Layout.Content>
-);
+    </div>
+  );
+};
+
+// Step Component
+interface StepProps {
+  number: string;
+  title: string;
+  description: string;
+}
+
+const Step: React.FC<StepProps> = ({ number, title, description }) => {
+  return (
+    <div style={{ display: "flex", gap: "24px", alignItems: "flex-start" }}>
+      <div
+        style={{
+          width: "48px",
+          height: "48px",
+          borderRadius: "50%",
+          background: "linear-gradient(135deg, #5B4CF5 0%, #FFB800 100%)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontWeight: 700,
+          fontSize: "20px",
+          flexShrink: 0,
+        }}
+      >
+        {number}
+      </div>
+      <div>
+        <Text
+          as="h4"
+          size="md"
+          style={{
+            fontSize: "20px",
+            fontWeight: 600,
+            marginBottom: "8px",
+            color: "#FFFFFF",
+          }}
+        >
+          {title}
+        </Text>
+        <Text
+          as="p"
+          size="sm"
+          style={{
+            color: "rgba(255, 255, 255, 0.7)",
+            lineHeight: "1.6",
+          }}
+        >
+          {description}
+        </Text>
+      </div>
+    </div>
+  );
+};
 
 export default Home;

@@ -1,2 +1,27 @@
 /* Import font for Stellar Design System */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Inconsolata:wght@500&display=swap");
+
+/* Garantir fundos opacos nos modais */
+[data-modal-container] {
+  background: rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-modal-content] {
+  background: #16213e !important;
+  border: 1px solid rgba(91, 76, 245, 0.2) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Garantir que o Modal.Body tenha fundo escuro */
+[data-modal-content] > * {
+  background-color: transparent;
+}
+
+/* Botões com fundo sólido */
+button {
+  position: relative;
+}
+
+button:not([class*="Button"]) {
+  background-color: inherit;
+}

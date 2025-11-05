@@ -15,6 +15,9 @@ type Schema = {
   walletAddress: string;
   walletNetwork: string;
   networkPassphrase: string;
+  passkeyContractId: string;
+  passkeyAddress: string;
+  passkeyName: string;
 };
 
 /**

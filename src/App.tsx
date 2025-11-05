@@ -3,13 +3,14 @@ import "./App.module.css";
 import ConnectAccount from "./components/ConnectAccount.tsx";
 import { Routes, Route, Outlet, NavLink } from "react-router-dom";
 import Home from "./pages/Home";
+import Dashboard from "./pages/Dashboard";
 import Debugger from "./pages/Debugger.tsx";
 
 const AppLayout: React.FC = () => (
   <main>
     <Layout.Header
-      projectId="My App"
-      projectTitle="My App"
+      projectId="DeFisy"
+      projectTitle="DeFisy"
       contentRight={
         <>
           <nav>
@@ -39,15 +40,8 @@ const AppLayout: React.FC = () => (
     <Outlet />
     <Layout.Footer>
       <span>
-        © {new Date().getFullYear()} My App. Licensed under the{" "}
-        <a
-          href="http://www.apache.org/licenses/LICENSE-2.0"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Apache License, Version 2.0
-        </a>
-        .
+        © {new Date().getFullYear()} DeFisy. Built with ❤️ for Scaffold Stellar
+        Hackathon 2025
       </span>
     </Layout.Footer>
   </main>
@@ -56,8 +50,12 @@ const AppLayout: React.FC = () => (
 function App() {
   return (
     <Routes>
+      {/* Home page with custom layout (no AppLayout wrapper) */}
+      <Route path="/" element={<Home />} />
+
+      {/* Routes with default AppLayout */}
       <Route element={<AppLayout />}>
-        <Route path="/" element={<Home />} />
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/debug" element={<Debugger />} />
         <Route path="/debug/:contractName" element={<Debugger />} />
       </Route>
