@@ -11,8 +11,10 @@ const ConnectAccount: React.FC = () => {
         display: "flex",
         flexDirection: "row",
         alignItems: "center",
-        gap: "10px",
+        gap: "8px",
         verticalAlign: "middle",
+        flexWrap: "wrap",
+        justifyContent: "flex-end",
       }}
     >
       <WalletButton />

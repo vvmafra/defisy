@@ -2,8 +2,27 @@ import React, { useEffect } from "react";
 import { Button, Icon, Text } from "@stellar/design-system";
 import { useNavigate } from "react-router-dom";
 import { LogoWithText } from "../components/Logo";
-import { WalletButton } from "../components/WalletButton";
 import { useWallet } from "../hooks/useWallet";
+
+// Settings Icon Component - Simple gear icon
+const SettingsIcon = ({ size = "sm" }: { size?: string }) => {
+  const s = size === "sm" ? "16" : size === "lg" ? "24" : "20";
+  return (
+    <svg
+      width={s}
+      height={s}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 1v4m0 14v4m9-9h-4m-14 0H1m15.364-6.364l-2.828 2.828m-6.728 0L5.636 5.636M18.364 18.364l-2.828-2.828M5.636 18.364l2.828-2.828" />
+    </svg>
+  );
+};
 
 const Home: React.FC = () => {
   const { address } = useWallet();
@@ -23,20 +42,38 @@ const Home: React.FC = () => {
         display: "flex",
         flexDirection: "column",
         background: "linear-gradient(180deg, #0F0F1E 0%, #1A1A2E 100%)",
+        position: "relative",
       }}
     >
-      {/* Header */}
+      {/* Minimal Header - apenas logo e botão de settings */}
       <header
         style={{
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          padding: "24px 48px",
-          borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
+          padding: "20px 24px",
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          zIndex: 10,
         }}
       >
         <LogoWithText size="md" />
-        <WalletButton />
+        <Button
+          variant="tertiary"
+          size="sm"
+          onClick={() => navigate("/settings")}
+          style={{
+            background: "rgba(91, 76, 245, 0.1)",
+            border: "1px solid rgba(91, 76, 245, 0.3)",
+            color: "#FFFFFF",
+            padding: "8px 12px",
+            minWidth: "auto",
+          }}
+        >
+          <SettingsIcon size="sm" />
+        </Button>
       </header>
 
       {/* Hero Section */}
@@ -47,7 +84,7 @@ const Home: React.FC = () => {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          padding: "48px 24px",
+          padding: "24px 16px",
           maxWidth: "1200px",
           margin: "0 auto",
           width: "100%",
@@ -55,11 +92,12 @@ const Home: React.FC = () => {
       >
         {/* Main Title */}
         <div style={{ textAlign: "center", marginBottom: "48px" }}>
-          <h1
+            <h1
+            className="home-title"
             style={{
-              fontSize: "56px",
+              fontSize: "32px",
               fontWeight: 700,
-              marginBottom: "24px",
+              marginBottom: "16px",
               background: "linear-gradient(135deg, #5B4CF5 0%, #FFB800 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
@@ -70,8 +108,9 @@ const Home: React.FC = () => {
             Your Gateway to Stellar DeFi
           </h1>
           <p
+            className="home-subtitle"
             style={{
-              fontSize: "20px",
+              fontSize: "16px",
               color: "rgba(255, 255, 255, 0.8)",
               maxWidth: "700px",
               margin: "0 auto",
@@ -108,10 +147,11 @@ const Home: React.FC = () => {
 
         {/* Features Grid */}
         <div
+          className="features-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-            gap: "32px",
+            gridTemplateColumns: "1fr",
+            gap: "16px",
             width: "100%",
             maxWidth: "1000px",
           }}

@@ -80,12 +80,33 @@ function getHorizonHost(mode: string) {
 }
 
 export const fetchBalance = async (address: string) => {
+  // Smart wallets (contract IDs) começa com 'C' e não podem ser consultadas via Horizon API
+  // Para passkey wallets, retornamos saldo vazio por enquanto
+  // TODO: Implementar busca de saldo via Soroban RPC para smart wallets
+  const walletId = storage.getItem("walletId");
+  const isPasskeyWallet = walletId === "passkey";
+  const isContractId = address && address.startsWith("C");
+  
+  if (isPasskeyWallet || isContractId) {
+    // Smart wallets não têm saldo tradicional via Horizon
+    // Retornamos saldo vazio - o saldo real está dentro do smart contract
+    return [];
+  }
+
   const horizon = new Horizon.Server(getHorizonHost(stellarNetwork), {
     allowHttp: stellarNetwork === "LOCAL",
   });
 
-  const { balances } = await horizon.accounts().accountId(address).call();
-  return balances;
+  try {
+    const { balances } = await horizon.accounts().accountId(address).call();
+    return balances;
+  } catch (error) {
+    // Se a conta não existir ou não tiver saldo, retorna array vazio
+    if (error instanceof Error && error.message.match(/not found/i)) {
+      return [];
+    }
+    throw error;
+  }
 };
 
 export type Balance = Awaited<ReturnType<typeof fetchBalance>>[number];

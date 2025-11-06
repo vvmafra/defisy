@@ -56,12 +56,17 @@ const FundAccountButton: React.FC = () => {
             onClick={handleFundAccount}
             variant="primary"
             size="md"
+            style={{
+              background: "rgba(91, 76, 245, 0.2)",
+              border: "1px solid rgba(91, 76, 245, 0.4)",
+              color: "#FFFFFF",
+            }}
           >
             Fund Account
           </Button>
         }
       >
-        <div style={{ width: "13em" }}>
+        <div style={{ width: "13em", color: "#FFFFFF" }}>
           {isFunded
             ? "Account is already funded"
             : "Fund your account using the Stellar Friendbot"}

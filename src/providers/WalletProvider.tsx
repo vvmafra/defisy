@@ -65,6 +65,29 @@ export const WalletProvider = ({ children }: { children: React.ReactNode }) => {
     const walletAddr = storage.getItem("walletAddress");
     const passphrase = storage.getItem("networkPassphrase");
 
+    // Special handling for passkey wallets - they don't use StellarWalletsKit
+    if (walletId === "passkey") {
+      // For passkey, we get the address from passkey-specific storage
+      const passkeyAddress = storage.getItem("passkeyAddress");
+      const passkeyContractId = storage.getItem("passkeyContractId");
+      const address = passkeyAddress || passkeyContractId;
+      
+      if (address && (!state.address || state.address !== address)) {
+        // Get network info from environment
+        const networkPassphrase = storage.getItem("networkPassphrase") || 
+          import.meta.env.PUBLIC_STELLAR_NETWORK_PASSPHRASE || 
+          "Test SDF Network ; September 2015";
+        const network = import.meta.env.PUBLIC_STELLAR_NETWORK || "TESTNET";
+        
+        updateState({
+          address,
+          network,
+          networkPassphrase,
+        });
+      }
+      return; // Don't try to use StellarWalletsKit for passkey
+    }
+
     if (
       !state.address &&
       walletAddr !== null &&

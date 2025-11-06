@@ -27,6 +27,8 @@ export const PasskeyModal: React.FC<PasskeyModalProps> = ({
       onSuccess?.();
       onClose();
     } catch (error) {
+      // O erro já foi tratado e setado no estado pelo usePasskey
+      // Não precisa fazer mais nada aqui, apenas logar para debug
       console.error("Failed to create passkey:", error);
     }
   };
@@ -37,7 +39,14 @@ export const PasskeyModal: React.FC<PasskeyModalProps> = ({
       onSuccess?.();
       onClose();
     } catch (error) {
+      // O erro já foi tratado e setado no estado pelo usePasskey
+      // Não precisa fazer mais nada aqui, apenas logar para debug
       console.error("Failed to connect passkey:", error);
+      // Se o erro for que não há passkey criada, muda para modo de criação
+      if (error instanceof Error && error.message.includes("Nenhuma passkey encontrada")) {
+        setMode("create");
+      }
+      // Se for timeout, não muda o modo - deixa o usuário tentar novamente
     }
   };
 

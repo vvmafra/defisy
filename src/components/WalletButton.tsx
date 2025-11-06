@@ -188,11 +188,15 @@ export const WalletButton = () => {
         display: "flex",
         flexDirection: "row",
         alignItems: "center",
-        gap: "5px",
+        gap: "8px",
         opacity: balance.isLoading ? 0.6 : 1,
+        background: "rgba(15, 15, 30, 0.95)",
+        padding: "8px 16px",
+        borderRadius: "8px",
+        border: "1px solid rgba(91, 76, 245, 0.2)",
       }}
     >
-      <Text as="div" size="sm">
+      <Text as="div" size="sm" style={{ color: "#FFFFFF" }}>
         Wallet Balance: {xlm} XLM
       </Text>
 
@@ -228,12 +232,21 @@ export const WalletButton = () => {
         </Modal>
       </div>
 
-      <Profile
-        publicAddress={address}
-        size="md"
-        isShort
-        onClick={() => setShowDisconnectModal(true)}
-      />
+      <div 
+        style={{ 
+          color: "#000000",
+          background: "#FFFFFF",
+          padding: "4px 8px",
+          borderRadius: "6px",
+        }}
+      >
+        <Profile
+          publicAddress={address}
+          size="md"
+          isShort
+          onClick={() => setShowDisconnectModal(true)}
+        />
+      </div>
     </div>
   );
 };
